@@ -33,9 +33,9 @@ export const ProductDetail = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="bg-white border-b">
-        <div className="max-w-7xl mx-auto px-4 py-4">
-          <nav className="flex items-center space-x-2 text-sm text-gray-500">
-            <Link to="/" className="hover:text-blue-600">Home</Link>
+        <div className="max-w-7xl mx-auto px-4 py-3 md:py-4">
+          <nav className="flex items-center space-x-2 text-xs md:text-sm text-gray-500 overflow-x-auto">
+            <Link to="/" className="hover:text-blue-600 whitespace-nowrap">Home</Link>
             <span>/</span>
             <Link to="/products" className="hover:text-blue-600">Electronics</Link>
             <span>/</span>
@@ -46,12 +46,12 @@ export const ProductDetail = () => {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="max-w-7xl mx-auto px-4 py-4 md:py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-8">
           <div className="lg:col-span-2">
-            <div className="bg-white rounded-xl shadow-sm p-6">
-              <div className="grid grid-cols-4 gap-4">
-                <div className="space-y-3">
+            <div className="bg-white rounded-xl shadow-sm p-4 md:p-6">
+              <div className="grid grid-cols-4 gap-2 md:gap-4">
+                <div className="space-y-2 md:space-y-3">
                   {images.map((img, index) => (
                     <button
                       key={index}
@@ -60,7 +60,7 @@ export const ProductDetail = () => {
                         selectedImage === index ? 'border-blue-600' : 'border-gray-200 hover:border-gray-300'
                       }`}
                     >
-                      <img src={img} alt={`${product.name} ${index + 1}`} className="w-full h-20 object-cover" />
+                      <img src={img} alt={`${product.name} ${index + 1}`} className="w-full h-16 md:h-20 object-cover" />
                     </button>
                   ))}
                 </div>
@@ -70,10 +70,10 @@ export const ProductDetail = () => {
                     <img
                       src={images[selectedImage]}
                       alt={product.name}
-                      className="w-full h-96 object-contain"
+                      className="w-full h-64 md:h-96 object-contain"
                     />
                     {product.badge && (
-                      <span className="absolute top-4 right-4 bg-yellow-500 text-gray-900 text-sm font-bold px-4 py-2 rounded-full">
+                      <span className="absolute top-4 right-4 bg-yellow-500 text-gray-900 text-xs md:text-sm font-bold px-3 md:px-4 py-1 md:py-2 rounded-full">
                         {product.badge}
                       </span>
                     )}
@@ -82,10 +82,10 @@ export const ProductDetail = () => {
               </div>
             </div>
 
-            <div className="bg-white rounded-xl shadow-sm p-6 mt-6">
-              <h2 className="text-2xl font-bold text-gray-900 mb-6">Product Information</h2>
+            <div className="bg-white rounded-xl shadow-sm p-4 md:p-6 mt-4 md:mt-6">
+              <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-4 md:mb-6">Product Information</h2>
               <div className="prose max-w-none">
-                <p className="text-gray-700 mb-4">{product.description}</p>
+                <p className="text-gray-700 mb-4 text-sm md:text-base">{product.description}</p>
                 <ul className="space-y-2">
                   {product.features.map((feature, index) => (
                     <li key={index} className="flex items-start space-x-3">
@@ -97,26 +97,26 @@ export const ProductDetail = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-6 mt-6">
-              <div className="bg-white rounded-xl shadow-sm p-6 text-center">
-                <div className="bg-green-100 rounded-full p-4 inline-block mb-3">
-                  <Truck className="w-8 h-8 text-green-600" />
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mt-4 md:mt-6">
+              <div className="bg-white rounded-xl shadow-sm p-4 md:p-6 text-center">
+                <div className="bg-green-100 rounded-full p-3 md:p-4 inline-block mb-2 md:mb-3">
+                  <Truck className="w-6 h-6 md:w-8 md:h-8 text-green-600" />
                 </div>
-                <h3 className="font-bold text-gray-900 mb-2">Free Shipping</h3>
-                <p className="text-sm text-gray-600">Free shipping on orders over $100</p>
+                <h3 className="font-bold text-gray-900 mb-2 text-sm md:text-base">Free Shipping</h3>
+                <p className="text-xs md:text-sm text-gray-600">Free shipping on orders over $100</p>
               </div>
 
-              <div className="bg-white rounded-xl shadow-sm p-6 text-center">
-                <div className="bg-blue-100 rounded-full p-4 inline-block mb-3">
-                  <Shield className="w-8 h-8 text-blue-600" />
+              <div className="bg-white rounded-xl shadow-sm p-4 md:p-6 text-center">
+                <div className="bg-blue-100 rounded-full p-3 md:p-4 inline-block mb-2 md:mb-3">
+                  <Shield className="w-6 h-6 md:w-8 md:h-8 text-blue-600" />
                 </div>
-                <h3 className="font-bold text-gray-900 mb-2">1 Year Warranty</h3>
-                <p className="text-sm text-gray-600">1-year warranty coverage</p>
+                <h3 className="font-bold text-gray-900 mb-2 text-sm md:text-base">1 Year Warranty</h3>
+                <p className="text-xs md:text-sm text-gray-600">1-year warranty coverage</p>
               </div>
 
-              <div className="bg-white rounded-xl shadow-sm p-6 text-center">
-                <div className="bg-orange-100 rounded-full p-4 inline-block mb-3">
-                  <RotateCcw className="w-8 h-8 text-orange-600" />
+              <div className="bg-white rounded-xl shadow-sm p-4 md:p-6 text-center">
+                <div className="bg-orange-100 rounded-full p-3 md:p-4 inline-block mb-2 md:mb-3">
+                  <RotateCcw className="w-6 h-6 md:w-8 md:h-8 text-orange-600" />
                 </div>
                 <h3 className="font-bold text-gray-900 mb-2">Money Back Guarantee</h3>
                 <p className="text-sm text-gray-600">15-day money back guarantee</p>
@@ -125,26 +125,26 @@ export const ProductDetail = () => {
           </div>
 
           <div className="lg:col-span-1">
-            <div className="bg-white rounded-xl shadow-sm p-6 sticky top-24">
-              <h1 className="text-2xl font-bold text-gray-900 mb-4">{product.name}</h1>
+            <div className="bg-white rounded-xl shadow-sm p-4 md:p-6 lg:sticky lg:top-24">
+              <h1 className="text-xl md:text-2xl font-bold text-gray-900 mb-3 md:mb-4">{product.name}</h1>
 
-              <div className="flex items-center mb-4">
-                <div className="flex text-yellow-400 text-lg">
+              <div className="flex items-center mb-3 md:mb-4">
+                <div className="flex text-yellow-400 text-base md:text-lg">
                   {'★'.repeat(Math.floor(product.rating))}
                   {'☆'.repeat(5 - Math.floor(product.rating))}
                 </div>
-                <span className="text-sm text-gray-500 ml-2">
+                <span className="text-xs md:text-sm text-gray-500 ml-2">
                   ({product.reviews} customer reviews)
                 </span>
               </div>
 
-              <div className="flex items-center space-x-3 mb-6">
-                <span className="text-4xl font-bold text-green-600">
+              <div className="flex items-center space-x-2 md:space-x-3 mb-4 md:mb-6 flex-wrap">
+                <span className="text-3xl md:text-4xl font-bold text-green-600">
                   ${product.price.toFixed(2)}
                 </span>
                 {product.originalPrice && (
                   <>
-                    <span className="text-xl text-gray-400 line-through">
+                    <span className="text-lg md:text-xl text-gray-400 line-through">
                       ${product.originalPrice.toFixed(2)}
                     </span>
                     {product.badge && (
@@ -185,23 +185,23 @@ export const ProductDetail = () => {
                 </button>
               </div>
 
-              <div className="flex space-x-3 mb-6">
-                <button className="flex-1 border border-gray-300 hover:border-gray-400 text-gray-700 font-semibold py-3 rounded-lg transition flex items-center justify-center space-x-2">
-                  <Heart className="w-5 h-5" />
-                  <span>Wishlist</span>
+              <div className="flex space-x-2 md:space-x-3 mb-4 md:mb-6">
+                <button className="flex-1 border border-gray-300 hover:border-gray-400 text-gray-700 font-semibold py-2 md:py-3 rounded-lg transition flex items-center justify-center space-x-2 text-sm md:text-base">
+                  <Heart className="w-4 h-4 md:w-5 md:h-5" />
+                  <span className="hidden sm:inline">Wishlist</span>
                 </button>
-                <button className="flex-1 border border-gray-300 hover:border-gray-400 text-gray-700 font-semibold py-3 rounded-lg transition flex items-center justify-center space-x-2">
-                  <Share2 className="w-5 h-5" />
-                  <span>Compare</span>
+                <button className="flex-1 border border-gray-300 hover:border-gray-400 text-gray-700 font-semibold py-2 md:py-3 rounded-lg transition flex items-center justify-center space-x-2 text-sm md:text-base">
+                  <Share2 className="w-4 h-4 md:w-5 md:h-5" />
+                  <span className="hidden sm:inline">Compare</span>
                 </button>
               </div>
 
               {product.details && (
-                <div className="border-t pt-6">
-                  <h3 className="font-bold text-lg text-gray-900 mb-4">Product Details</h3>
-                  <div className="space-y-3">
+                <div className="border-t pt-4 md:pt-6">
+                  <h3 className="font-bold text-base md:text-lg text-gray-900 mb-3 md:mb-4">Product Details</h3>
+                  <div className="space-y-2 md:space-y-3">
                     {Object.entries(product.details).map(([key, value]) => (
-                      <div key={key} className="flex justify-between py-2 border-b border-gray-100">
+                      <div key={key} className="flex justify-between py-2 border-b border-gray-100 text-sm md:text-base">
                         <span className="text-gray-600 font-medium">{key}:</span>
                         <span className="text-gray-900 font-semibold">{value}</span>
                       </div>

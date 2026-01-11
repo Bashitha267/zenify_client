@@ -31,19 +31,19 @@ export const Products = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="bg-white border-b">
-        <div className="max-w-7xl mx-auto px-4 py-6">
-          <h1 className="text-3xl font-bold text-gray-900">
+        <div className="max-w-7xl mx-auto px-4 py-4 md:py-6">
+          <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
             {category ? category.charAt(0).toUpperCase() + category.slice(1).replace('-', ' ') : 'All Products'}
           </h1>
-          <p className="text-gray-500 mt-1">
+          <p className="text-gray-500 mt-1 text-sm md:text-base">
             {sortedProducts.length} products found
           </p>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 py-8">
-        <div className="flex gap-8">
-          <aside className="w-64 flex-shrink-0">
+      <div className="max-w-7xl mx-auto px-4 py-4 md:py-8">
+        <div className="flex gap-4 md:gap-8">
+          <aside className="w-64 flex-shrink-0 hidden lg:block">
             <div className="bg-white rounded-xl shadow-sm p-6 sticky top-24">
               <div className="flex items-center space-x-2 mb-6">
                 <SlidersHorizontal className="w-5 h-5" />

@@ -1,12 +1,53 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, User, Heart, ShoppingCart, X, Plus, Minus } from 'lucide-react';
+import { Search, User, Heart, ShoppingCart, X, Plus, Minus, ChevronDown, Menu } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import logo from '../assests/logo.png';
 
 export const Header = () => {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [electronicsOpen, setElectronicsOpen] = useState(false);
+  const [gardeningOpen, setGardeningOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { cartItems, cartCount, cartTotal, updateQuantity, removeFromCart } = useCart();
+
+  const electronicsRef = useRef<HTMLDivElement>(null);
+  const gardeningRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (electronicsRef.current && !electronicsRef.current.contains(event.target as Node)) {
+        setElectronicsOpen(false);
+      }
+      if (gardeningRef.current && !gardeningRef.current.contains(event.target as Node)) {
+        setGardeningOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const electronicsCategories = [
+    'Laptops & Computers',
+    'Smartphones & Tablets',
+    'Audio & Headphones',
+    'Cameras & Photography',
+    'Gaming Consoles'
+  ];
+
+  const gardeningCategories = [
+    'Garden Tools',
+    'Seeds & Plants',
+    'Fertilizers & Soil',
+    'Outdoor Furniture',
+    'Watering Systems'
+  ];
+
+  // Common classes for the dropdown menu to handle Mobile vs Desktop
+  const dropdownClasses = "bg-white md:bg-white text-gray-900 md:shadow-2xl md:rounded-lg py-2 md:z-[1000] md:border md:border-gray-200 md:absolute md:top-full md:left-0 md:w-64 w-full";
+  const mobileDropdownClasses = "bg-gray-50 text-gray-900 w-full pl-4";
 
   return (
     <>
@@ -14,24 +55,22 @@ export const Header = () => {
         <div className="bg-gray-50 border-b border-gray-200">
           <div className="max-w-7xl mx-auto px-4 py-2 flex justify-between items-center">
             <Link to="/" className="flex items-center space-x-2">
-              <div className="bg-gradient-to-r from-blue-600 to-blue-800 text-white font-bold text-2xl px-3 py-1 rounded">
-                Z
-              </div>
-              <span className="text-2xl font-bold text-gray-800">Zenifys</span>
+              <img src={logo} alt="Zenifys Logo" className="w-8 h-8 md:w-10 md:h-10 object-contain" />
+              <span className="text-xl md:text-2xl font-bold text-gray-800">Zenifys</span>
             </Link>
 
-            <div className="flex items-center space-x-6">
-              <div className="text-right">
-                <div className="text-xl font-bold text-gray-800">8 800 332 65-66</div>
+            <div className="flex items-center space-x-2 md:space-x-6">
+              <div className="text-right hidden lg:block">
+                <div className="text-xl font-bold text-gray-800">1234566789</div>
                 <div className="text-xs text-gray-500">Support 24/7</div>
               </div>
 
-              <div className="flex items-center space-x-4">
-                <button className="hover:text-blue-600 transition">
-                  <User className="w-6 h-6" />
+              <div className="flex items-center space-x-2 md:space-x-4">
+                <button className="hover:text-blue-600 transition hidden sm:block">
+                  <User className="w-5 h-5 md:w-6 md:h-6" />
                 </button>
-                <button className="hover:text-blue-600 transition relative">
-                  <Heart className="w-6 h-6" />
+                <button className="hover:text-blue-600 transition relative hidden sm:block">
+                  <Heart className="w-5 h-5 md:w-6 md:h-6" />
                   <span className="absolute -top-2 -right-2 bg-yellow-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
                     0
                   </span>
@@ -40,14 +79,14 @@ export const Header = () => {
                   onClick={() => setIsCartOpen(!isCartOpen)}
                   className="hover:text-blue-600 transition relative"
                 >
-                  <ShoppingCart className="w-6 h-6" />
+                  <ShoppingCart className="w-5 h-5 md:w-6 md:h-6" />
                   {cartCount > 0 && (
                     <span className="absolute -top-2 -right-2 bg-yellow-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
                       {cartCount}
                     </span>
                   )}
                 </button>
-                <div className="text-right">
+                <div className="text-right hidden md:block">
                   <div className="text-xs text-gray-500">Your cart</div>
                   <div className="font-bold text-gray-800">${cartTotal.toFixed(2)}</div>
                 </div>
@@ -56,7 +95,7 @@ export const Header = () => {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 py-4">
+        <div className="max-w-7xl mx-auto px-4 py-3 md:py-4">
           <div className="flex items-center space-x-4">
             <div className="flex-1 relative">
               <input
@@ -64,7 +103,7 @@ export const Header = () => {
                 placeholder="I'm searching for..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 md:px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm md:text-base"
               />
               <button className="absolute right-3 top-1/2 -translate-y-1/2">
                 <Search className="w-5 h-5 text-gray-400" />
@@ -75,40 +114,221 @@ export const Header = () => {
 
         <nav className="bg-gradient-to-r from-blue-800 to-blue-900 text-white">
           <div className="max-w-7xl mx-auto px-4">
-            <div className="flex space-x-1">
+            {/* Desktop Navigation - Hidden on mobile */}
+            <div className="hidden md:flex space-x-1 pb-2 md:pb-0">
               <Link
                 to="/"
-                className="px-6 py-3 bg-yellow-500 text-gray-900 font-semibold hover:bg-yellow-600 transition"
+                className="px-4 md:px-6 py-3 bg-yellow-500 text-gray-900 font-semibold hover:bg-yellow-600 transition text-sm md:text-base whitespace-nowrap"
               >
                 Home
               </Link>
-              <Link
-                to="/products"
-                className="px-6 py-3 hover:bg-blue-700 transition"
-              >
-                Electronics
-              </Link>
-              <button className="px-6 py-3 hover:bg-blue-700 transition">
-                Gardening
-              </button>
-              <button className="px-6 py-3 hover:bg-blue-700 transition">
+              
+              {/* Electronics Dropdown */}
+              <div className="relative" ref={electronicsRef}>
+                <button
+                  onClick={() => {
+                    setElectronicsOpen(!electronicsOpen);
+                    setGardeningOpen(false);
+                  }}
+                  className="px-4 md:px-6 py-3 hover:bg-blue-700 transition text-sm md:text-base whitespace-nowrap flex items-center space-x-1"
+                >
+                  <span>Electronics</span>
+                  <ChevronDown className={`w-4 h-4 transition-transform ${electronicsOpen ? 'rotate-180' : ''}`} />
+                </button>
+                {electronicsOpen && (
+                  <div className={dropdownClasses}>
+                    {electronicsCategories.map((category, index) => (
+                      <Link
+                        key={index}
+                        to="/coming-soon"
+                        onClick={() => setElectronicsOpen(false)}
+                        className="block px-4 py-3 hover:bg-blue-50 transition text-sm font-medium border-b last:border-b-0 border-gray-100"
+                      >
+                        {category}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Gardening Dropdown */}
+              <div className="relative" ref={gardeningRef}>
+                <button
+                  onClick={() => {
+                    setGardeningOpen(!gardeningOpen);
+                    setElectronicsOpen(false);
+                  }}
+                  className="px-4 md:px-6 py-3 hover:bg-blue-700 transition text-sm md:text-base whitespace-nowrap flex items-center space-x-1"
+                >
+                  <span>Gardening</span>
+                  <ChevronDown className={`w-4 h-4 transition-transform ${gardeningOpen ? 'rotate-180' : ''}`} />
+                </button>
+                {gardeningOpen && (
+                  <div className={dropdownClasses}>
+                    {gardeningCategories.map((category, index) => (
+                      <Link
+                        key={index}
+                        to="/coming-soon"
+                        onClick={() => setGardeningOpen(false)}
+                        className="block px-4 py-3 hover:bg-blue-50 transition text-sm font-medium border-b last:border-b-0 border-gray-100"
+                      >
+                        {category}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+              
+              <button className="px-4 md:px-6 py-3 hover:bg-blue-700 transition text-sm md:text-base whitespace-nowrap">
                 Deals
               </button>
-              <button className="px-6 py-3 hover:bg-blue-700 transition">
+              <button className="px-4 md:px-6 py-3 hover:bg-blue-700 transition text-sm md:text-base whitespace-nowrap">
                 New Arrivals
               </button>
-              <button className="px-6 py-3 hover:bg-blue-700 transition">
+              <button className="px-4 md:px-6 py-3 hover:bg-blue-700 transition text-sm md:text-base whitespace-nowrap">
                 Brands
               </button>
-              <button className="px-6 py-3 hover:bg-blue-700 transition">
+              <button className="px-4 md:px-6 py-3 hover:bg-blue-700 transition text-sm md:text-base whitespace-nowrap">
                 Blog
               </button>
-              <button className="px-6 py-3 hover:bg-blue-700 transition">
+              <button className="px-4 md:px-6 py-3 hover:bg-blue-700 transition text-sm md:text-base whitespace-nowrap">
                 Contact Us
               </button>
             </div>
+
+            {/* Mobile Menu Button - Visible only on mobile */}
+            <div className="md:hidden flex items-center justify-between py-3">
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="flex items-center space-x-2 text-white hover:text-yellow-500 transition"
+              >
+                <Menu className="w-6 h-6" />
+                <span className="font-semibold">Menu</span>
+              </button>
+              <span className="text-sm text-white">Browse Categories</span>
+            </div>
           </div>
         </nav>
+
+        {/* Mobile Menu Drawer */}
+        {mobileMenuOpen && (
+          <>
+            <div
+              className="fixed inset-0 bg-black bg-opacity-50 z-[60] md:hidden"
+              onClick={() => setMobileMenuOpen(false)}
+            />
+            <div className="fixed left-0 top-0 h-full w-80 bg-white shadow-2xl z-[70] transform transition-transform duration-300 ease-in-out md:hidden overflow-y-auto">
+              <div className="flex flex-col h-full">
+                <div className="flex items-center justify-between p-4 border-b bg-gradient-to-r from-blue-800 to-blue-900">
+                  <h2 className="text-xl font-bold text-white">Menu</h2>
+                  <button
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="text-white hover:text-yellow-500 transition"
+                  >
+                    <X className="w-6 h-6" />
+                  </button>
+                </div>
+
+                <div className="flex-1 overflow-y-auto">
+                  <Link
+                    to="/"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block px-4 py-3 bg-yellow-500 text-gray-900 font-semibold hover:bg-yellow-600 transition border-b"
+                  >
+                    Home
+                  </Link>
+
+                  {/* Electronics Mobile Dropdown */}
+                  <div className="border-b">
+                    <button
+                      onClick={() => setElectronicsOpen(!electronicsOpen)}
+                      className="w-full px-4 py-3 flex items-center justify-between hover:bg-gray-50 transition"
+                    >
+                      <span className="font-medium">Electronics</span>
+                      <ChevronDown className={`w-4 h-4 transition-transform ${electronicsOpen ? 'rotate-180' : ''}`} />
+                    </button>
+                    {electronicsOpen && (
+                      <div className={mobileDropdownClasses}>
+                        {electronicsCategories.map((category, index) => (
+                          <Link
+                            key={index}
+                            to="/coming-soon"
+                            onClick={() => {
+                              setElectronicsOpen(false);
+                              setMobileMenuOpen(false);
+                            }}
+                            className="block px-4 py-2 text-sm hover:bg-gray-100 transition border-l-2 border-blue-500"
+                          >
+                            {category}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Gardening Mobile Dropdown */}
+                  <div className="border-b">
+                    <button
+                      onClick={() => setGardeningOpen(!gardeningOpen)}
+                      className="w-full px-4 py-3 flex items-center justify-between hover:bg-gray-50 transition"
+                    >
+                      <span className="font-medium">Gardening</span>
+                      <ChevronDown className={`w-4 h-4 transition-transform ${gardeningOpen ? 'rotate-180' : ''}`} />
+                    </button>
+                    {gardeningOpen && (
+                      <div className={mobileDropdownClasses}>
+                        {gardeningCategories.map((category, index) => (
+                          <Link
+                            key={index}
+                            to="/coming-soon"
+                            onClick={() => {
+                              setGardeningOpen(false);
+                              setMobileMenuOpen(false);
+                            }}
+                            className="block px-4 py-2 text-sm hover:bg-gray-100 transition border-l-2 border-green-500"
+                          >
+                            {category}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  <button
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="w-full px-4 py-3 text-left hover:bg-gray-50 transition border-b"
+                  >
+                    Deals
+                  </button>
+                  <button
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="w-full px-4 py-3 text-left hover:bg-gray-50 transition border-b"
+                  >
+                    New Arrivals
+                  </button>
+                  <button
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="w-full px-4 py-3 text-left hover:bg-gray-50 transition border-b"
+                  >
+                    Brands
+                  </button>
+                  <button
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="w-full px-4 py-3 text-left hover:bg-gray-50 transition border-b"
+                  >
+                    Blog
+                  </button>
+                  <button
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="w-full px-4 py-3 text-left hover:bg-gray-50 transition border-b"
+                  >
+                    Contact Us
+                  </button>
+                </div>
+              </div>
+            </div>
+          </>
+        )}
       </header>
 
       {isCartOpen && (
@@ -117,7 +337,7 @@ export const Header = () => {
             className="fixed inset-0 bg-black bg-opacity-50 z-40"
             onClick={() => setIsCartOpen(false)}
           />
-          <div className="fixed right-0 top-0 h-full w-96 bg-white shadow-2xl z-50 transform transition-transform duration-300 ease-in-out animate-slide-in">
+          <div className="fixed right-0 top-0 h-full w-full sm:w-96 bg-white shadow-2xl z-50 transform transition-transform duration-300 ease-in-out animate-slide-in">
             <div className="flex flex-col h-full">
               <div className="flex items-center justify-between p-6 border-b">
                 <h2 className="text-xl font-bold">Shopping Cart ({cartCount})</h2>
